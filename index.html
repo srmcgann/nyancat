@@ -1,0 +1,257 @@
+<html>
+  <head>
+    <style>
+      body, html{
+        margin: 0;
+        height: 100vh;
+        background: #104;
+        overflow: hidden;
+        font-family: monospace;
+        font-family: monospace;
+        text-align: center;
+      }
+
+      canvas{
+        position: absolute;
+        background: #04f1;
+        left: 50%;
+        top: 100vh;
+        transform: translate(-50%, -100%);
+      }
+      canvas:focus{
+        outline: none;
+      }
+      
+      #codeContainer{
+        position: fixed;
+        top: 30px;
+        left: 50vw;
+        transform: translateX(-50%);
+        border-radius: 15px;
+        border: 4px solid #fff4;
+        color: #ffa;
+        background: #2228;
+        padding: 15px;
+        text-align: left;
+        white-space: pre-wrap;
+        z-index: 10;
+        width: 700px;
+        margin: 5px;
+      }
+      .title{
+        font-size: 2em;
+        color: #fff;
+        position: fixed;
+        z-index: 10;
+        transform: translate(-50%);
+      }
+      #copyConfirmation{
+        display: none;
+        position: absolute;
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        background: #012d;
+        color: #8ff;
+        opacity: 1;
+        text-shadow: 0 0 5px #fff;
+        font-size: 46px;
+        text-align: center;
+        z-index: 1000;
+      }
+      #innerCopied{
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        z-index: 1020;
+        text-align: center;
+        transform: translate(0, -50%) scale(2.0, 1);
+      }
+      #copyButton{
+        left: 10px;
+        top: 30px;
+        cursor: pointer;
+        margin-top: -20px;
+        position: absolute;
+        border-radius: 4px;
+        border: 2px solid #881;
+        width: 30px;
+        height: 30px;
+        background-repeat: no-repeat;
+        background-color: #fff;
+        background-image: url(https://icons.veryicon.com/png/o/miscellaneous/shepherd/clipboard-55.png);
+        background-position: center center;
+        background-size: 100% 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="copyConfirmation"><div id="innerCopied">COPIED!</div></div>
+    <span class="title">nyan cat</span><div id="codeContainer"><div id="copyButton" onclick="copy()"></div>
+
+
+if(!t){
+  img=new Image()
+  img.src = "http://www.pngall.com/wp-content/uploads/2016/06/Nyan-Cat-PNG-Image.png"
+}
+c.width|=0
+x.fillStyle=`#004`
+x.fillRect(0,0,2e3,c.height)
+for(i=9;i--;){
+  x.fillStyle="#fff"
+  X=c.width-(t*999+i*i*i*i)%1920
+  Y=i*i*i*i*i%1080
+  x.fillRect(X,Y,10,50)
+  x.fillRect(X-20,Y+20,50,10)
+}
+x.drawImage(img,img.width-300,-250+(S(t*15)*30),img.width*3,img.height*3) </div>
+    <canvas id=c></canvas>
+    <script>
+      c = document.querySelector('#c')
+      c.tabIndex = 0
+      x = c.getContext('2d')
+      c.width = 1920
+      c.height = 1080
+
+      C = Math.cos
+      S = Math.sin
+      t = 0
+      T = Math.tan
+
+      rsz = window.onresize = () =>{
+        let b = document.body
+        let margin = 0
+        let n
+        let d = .5625
+        c.height = c.width * d
+        if(b.clientHeight/b.clientWidth > d){
+          c.style.width = `${(n=b.clientWidth) - margin*2}px`
+          c.style.height = `${n*d - margin*2}px`
+        }else{
+          c.style.height = `${(n=b.clientHeight) - margin*2}px`
+          c.style.width = `${n/d - margin*2}px`
+        }
+      }
+      rsz()
+
+      Ф=.5+5**.5/2
+      x.font="50px x"
+      G=()=>{
+        p=Math.atan2(Y,Z)+C(t/4)*4
+        d=Math.hypot(Y,Z)
+        Y=S(p)*d
+        Z=C(p)*d
+        p=Math.atan2(X,Z)+t/4
+        d=Math.hypot(X,Z)
+        X=S(p)*d
+        Z=C(p)*d
+        if(Z<-.8)x.lineTo(a=960+X/(Z+2)*(h=540),b=h+Y/(Z+2)*h)
+      }
+      for(n=[],ct=0,i=3;i--;x.lineWidth=4,x.closePath(),x.stroke()){
+        for(x.beginPath(),m=4;m--;){
+          a=[S(p=Math.PI*2/4*m+Math.PI/4)*Ф,C(p),0]
+          X=a[i]
+          Y=a[(i+1)%3]
+          Z=a[(i+2)%3]
+          n.push([X,Y,Z])
+        }}
+      x.lineWidth=2
+      x.fillStyle='#40f2'
+      q=[0,1,9,5,1,9,1,10,0,10,1,4,1,5,4,10,4,11,10,7,11,7,0,10,0,7,6,7,6,3,7,11,3,3,11,2,3,2,8,3,8,6,6,9,0,9,8,6,9,8,5,8,2,5,5,2,4,4,11,2]
+      o=[]
+      O=l=>{
+        o.push([X=l[0],Y=l[1],Z=l[2]])
+        //G(X,Y,Z)
+      }
+      for(i=0;i<q.length;i+=3){
+        x.beginPath()
+        for(m=3;m--;)O(n[q[i+m]])
+        x.fill()
+        x.closePath()
+        x.stroke()
+      }
+      sub=o=>{
+        s=[]
+        for(i=0;i<o.length;i+=3){
+          X1=o[i][0]
+          Y1=o[i][1]
+          Z1=o[i][2]
+          X2=o[i+1][0]
+          Y2=o[i+1][1]
+          Z2=o[i+1][2]
+          X3=o[i+2][0]
+          Y3=o[i+2][1]
+          Z3=o[i+2][2]
+          Xa=(X1+X2)/2
+          Ya=(Y1+Y2)/2
+          Za=(Z1+Z2)/2
+          Xb=(X2+X3)/2
+          Yb=(Y2+Y3)/2
+          Zb=(Z2+Z3)/2
+          Xc=(X3+X1)/2
+          Yc=(Y3+Y1)/2
+          Zc=(Z3+Z1)/2
+          s.push([X1,Y1,Z1],[Xa,Ya,Za],[Xc,Yc,Zc])
+          s.push([Xa,Ya,Za],[X2,Y2,Z2],[Xb,Yb,Zb])
+          s.push([Xb,Yb,Zb],[X3,Y3,Z3],[Xc,Yc,Zc])
+          s.push([Xa,Ya,Za],[Xb,Yb,Zb],[Xc,Yc,Zc])
+        }
+      }
+      sub(o)
+      for(q=3;q--;)sub(s)
+
+      R = function(r,g,b,a) {
+        a = a === undefined ? 1 : a;
+        return "rgba("+(r|0)+","+(g|0)+","+(b|0)+","+a+")";
+      };
+
+      Draw = () => {
+        if(!t){
+          img=new Image()
+          img.src = "http://www.pngall.com/wp-content/uploads/2016/06/Nyan-Cat-PNG-Image.png"
+        }
+        c.width|=0
+        x.fillStyle=`#004`
+        x.fillRect(0,0,2e3,c.height)
+        for(i=9;i--;){
+          x.fillStyle="#fff"
+          X=c.width-(t*999+i*i*i*i)%1920
+          Y=i*i*i*i*i%1080
+          x.fillRect(X,Y,10,50)
+          x.fillRect(X-20,Y+20,50,10)
+        }
+        x.drawImage(img,img.width-300,-250+(S(t*15)*30),img.width*3,img.height*3)
+
+        t+=1/60
+        requestAnimationFrame(Draw)
+      }
+      Draw()
+      copy = () => {
+        var range = document.createRange()
+        range.selectNode(document.querySelectorAll('#codeContainer')[0])
+        window.getSelection().removeAllRanges()
+        window.getSelection().addRange(range)
+        document.execCommand("copy")
+        window.getSelection().removeAllRanges()
+        let el = document.querySelector('#copyConfirmation')
+        el.style.display = 'block';
+        el.style.opacity = 1
+        reduceOpacity = () => {
+          if(+el.style.opacity > 0){
+            el.style.opacity -= .02
+            if(+el.style.opacity<.1){
+              el.style.opacity = 1
+              el.style.display = 'none'
+            }else{
+              setTimeout(()=>{
+                reduceOpacity()
+              }, 10)
+            }
+          }
+        }
+        setTimeout(()=>{reduceOpacity()}, 250)
+      }      
+    </script>
+  </body>
+</html>
